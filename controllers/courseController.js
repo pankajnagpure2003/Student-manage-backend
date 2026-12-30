@@ -8,6 +8,9 @@ const Teacher = require('../models/Teacher');
  */
 const addCourse = async (req, res, next) => {
   try {
+    if (req.body.teacher === '') {
+      req.body.teacher = null;
+    }
     const { teacher } = req.body;
 
     if (teacher) {
@@ -118,6 +121,9 @@ const getCourseById = async (req, res, next) => {
  */
 const updateCourse = async (req, res, next) => {
   try {
+    if (req.body.teacher === '') {
+      req.body.teacher = null;
+    }
     const { teacher } = req.body;
 
     if (teacher) {

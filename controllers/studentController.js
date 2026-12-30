@@ -9,6 +9,9 @@ const Attendance = require('../models/Attendance');
  */
 const addStudent = async (req, res, next) => {
   try {
+    if (Array.isArray(req.body.courses)) {
+      req.body.courses = req.body.courses.filter(Boolean);
+    }
     const { courses } = req.body;
 
     if (Array.isArray(courses) && courses.length > 0) {
@@ -156,6 +159,9 @@ const getStudentById = async (req, res, next) => {
  */
 const updateStudent = async (req, res, next) => {
   try {
+    if (Array.isArray(req.body.courses)) {
+      req.body.courses = req.body.courses.filter(Boolean);
+    }
     const { courses } = req.body;
 
     if (Array.isArray(courses) && courses.length > 0) {

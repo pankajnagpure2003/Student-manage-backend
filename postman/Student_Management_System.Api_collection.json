@@ -6,7 +6,7 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:5000", "type": "string" },
+    { "key": "baseUrl", "value": "https://student-manage-backend-ht2g.onrender.com", "type": "string" },
     { "key": "token", "value": "", "type": "string" },
     { "key": "studentId", "value": "", "type": "string" },
     { "key": "courseId", "value": "", "type": "string" },
@@ -24,10 +24,12 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.data && json.data.token) {",
-                  "  pm.collectionVariables.set('token', json.data.token);",
-                  "}"
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data.token) {",
+                  "    pm.collectionVariables.set('token', json.data.token);",
+                  "  }",
+                  "} catch (e) {}"
                 ],
                 "type": "text/javascript"
               }
@@ -38,7 +40,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin2@school.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"admin\"\n}"
+              "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@school.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"admin\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
@@ -63,10 +65,12 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.data && json.data.token) {",
-                  "  pm.collectionVariables.set('token', json.data.token);",
-                  "}"
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data.token) {",
+                  "    pm.collectionVariables.set('token', json.data.token);",
+                  "  }",
+                  "} catch (e) {}"
                 ],
                 "type": "text/javascript"
               }
@@ -149,10 +153,12 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.data && json.data._id) {",
-                  "  pm.collectionVariables.set('teacherId', json.data._id);",
-                  "}"
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data._id) {",
+                  "    pm.collectionVariables.set('teacherId', json.data._id);",
+                  "  }",
+                  "} catch (e) {}"
                 ],
                 "type": "text/javascript"
               }
@@ -267,10 +273,12 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.data && json.data._id) {",
-                  "  pm.collectionVariables.set('courseId', json.data._id);",
-                  "}"
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data._id) {",
+                  "    pm.collectionVariables.set('courseId', json.data._id);",
+                  "  }",
+                  "} catch (e) {}"
                 ],
                 "type": "text/javascript"
               }
@@ -377,10 +385,12 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.data && json.data._id) {",
-                  "  pm.collectionVariables.set('studentId', json.data._id);",
-                  "}"
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data._id) {",
+                  "    pm.collectionVariables.set('studentId', json.data._id);",
+                  "  }",
+                  "} catch (e) {}"
                 ],
                 "type": "text/javascript"
               }
@@ -499,10 +509,12 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.data && json.data._id) {",
-                  "  pm.collectionVariables.set('attendanceId', json.data._id);",
-                  "}"
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data._id) {",
+                  "    pm.collectionVariables.set('attendanceId', json.data._id);",
+                  "  }",
+                  "} catch (e) {}"
                 ],
                 "type": "text/javascript"
               }
